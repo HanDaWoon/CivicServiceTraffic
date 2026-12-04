@@ -11,7 +11,7 @@ using Unity.Jobs;
 using UnityEngine;
 
 [assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.2.0.0")]
+[assembly: AssemblyFileVersion("2.3.0.0")]
 
 namespace CivicServiceTraffic
 {
@@ -48,7 +48,7 @@ namespace CivicServiceTraffic
             updates.UpdateAt<CollectionPrioritySystem>(SystemUpdatePhase.GameSimulation);
             updates.UpdateAt<RequestHistorySystem>(SystemUpdatePhase.GameSimulation);
             updates.UpdateAt<RequestStatusUISystem>(SystemUpdatePhase.UIUpdate);
-            Debug.Log("[CivicServiceTraffic] Loaded version 2.2.0.");
+            Debug.Log("[CivicServiceTraffic] Loaded version 2.3.0.");
         }
 
         private static IEnumerable<CodeInstruction> ExtendBatch(IEnumerable<CodeInstruction> instructions)

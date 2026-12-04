@@ -2,7 +2,11 @@
 
 Cities: Skylines II에서 영구차의 건물 접근, 쓰레기·우편 차량의 배차, 긴급차량의 도로 주행을 개선합니다. 모드를 설치하고 도시를 불러오면 자동으로 작동합니다.
 
+**English.** Civic Service Traffic adds a public service requests section to the building info panel, prioritizes delayed garbage and mail collection, and helps responding emergency vehicles pass ordinary road traffic. The panel follows the game language. It displays Korean when Korean is selected and English for other languages.
+
 ## 건물별 공공서비스 요청
+
+게임 언어를 한국어로 설정하면 한국어로, 다른 언어로 설정하면 영어로 표시됩니다. 열린 패널에도 언어 변경이 반영됩니다.
 
 2.2.0부터 건물 정보 창 상단의 **공공서비스 요청**에서 현재 접수된 건을 확인할 수 있습니다. 영구차·구급차는 시민별로 표시하고, 쓰레기 수거, 우편 수거·배달, 건물 화재·경찰 출동 및 순찰 요청을 함께 표시합니다. 본관에 연결된 증축 건물의 요청도 포함합니다. 우체통을 선택하면 해당 우체통의 수거 요청을 확인할 수 있습니다.
 
@@ -29,6 +33,8 @@ Cities: Skylines II에서 영구차의 건물 접근, 쓰레기·우편 차량�
 Windows에서 Cities: Skylines II 1.7.0f1, PowerShell 7, UI 검증용 Node.js를 사용합니다. 게임이 기본 Steam 폴더 외에 설치되어 있으면 각 PowerShell 명령에 `-GamePath`로 게임 폴더를 지정하세요.
 
 Harmony 2.2.2 공식 릴리스의 `Harmony.2.2.2.0.zip`을 받고 안에 든 `Lib.Harmony.2.2.2.nupkg`를 ZIP 형식으로 풀어 주세요. 아래 예시는 패키지를 저장소 옆 `Lib.Harmony.2.2.2` 폴더에 풀었을 때의 명령입니다. 빌드는 해당 패키지의 `lib/net48/0Harmony.dll` 해시를 확인하고 원본 `LICENSE`를 결과물에 포함합니다. [Harmony 2.2.2 공식 릴리스](https://github.com/pardeike/Harmony/releases/tag/v2.2.2.0)
+
+Harmony DLL에 병합된 MonoMod.Common과 Mono.Cecil의 저작권 고지도 배포 폴더에 복사됩니다. [타사 라이브러리 고지](THIRD-PARTY-NOTICES.txt)
 
 ```powershell
 pwsh -File ./build.ps1 -HarmonyPackageDirectory ../Lib.Harmony.2.2.2

@@ -37,5 +37,17 @@ if (!$retains.Invoke($person,$person,2,3) -or !$retains.Invoke($person,$other,4,
     throw 'Native producer target and dispatch-index reservation rules did not match'
 }
 Write-Output 'Passed native direct and shared reservation checks.'
+$null = [Reflection.Assembly]::LoadFrom((Join-Path $managed 'Colossal.Mono.Cecil.dll'))
+$module = [Colossal.Mono.Cecil.ModuleDefinition]::ReadModule($dll.Location)
+try {
+    $statusUI = $module.GetType($ui.FullName)
+    $serialize = ($statusUI.Methods | Where-Object Name -eq 'WriteStatus').Body.Instructions
+    $timestamp = ($statusUI.Methods | Where-Object Name -eq 'WriteTime').Body.Instructions
+    if (!($serialize | Where-Object { $_.Operand -like '*Dictionary*::Clear()' }) -or
+        !($timestamp | Where-Object { $_.Operand -like '*Dictionary*::TryGetValue(*' }) -or
+        !($timestamp | Where-Object { $_.Operand -like '*Dictionary*::Add(*' })) {
+        throw 'Clock label reuse must be scoped to a single panel refresh.'
+    }
+} finally { $module.Dispose() }
 & node (Join-Path $PSScriptRoot 'verify-status.mjs')
 if ($LASTEXITCODE -ne 0) {throw "Request panel checks failed with exit code $LASTEXITCODE"}

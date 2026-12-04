@@ -50,6 +50,7 @@ namespace CivicServiceTraffic
         private readonly List<Row> routeReservations = new List<Row>();
         private readonly HashSet<Entity> shown = new HashSet<Entity>();
         private readonly HashSet<Entity> sites = new HashSet<Entity>();
+        private readonly Dictionary<uint, string> clockLabels = new Dictionary<uint, string>();
         public override GameMode gameMode => GameMode.Game;
 
         private struct Row
@@ -302,6 +303,7 @@ namespace CivicServiceTraffic
         {
             Entity site = selection.selectedEntity;
             Collect(site);
+            clockLabels.Clear();
             w.TypeBegin("CivicServiceTraffic.RequestStatus");
             w.PropertyName("site"); w.Write(site.Index);
             w.PropertyName("version"); w.Write(site.Version);
@@ -359,12 +361,18 @@ namespace CivicServiceTraffic
 
         private void WriteTime(IJsonWriter w, uint? frame)
         {
-            if (!frame.HasValue || !timeData.TryGetSingleton(out TimeData data)) { w.WriteNull(); return; }
+            if (!frame.HasValue) { w.WriteNull(); return; }
+            if (!clockLabels.TryGetValue(frame.Value, out string label))
+            {
+                if (!timeData.TryGetSingleton(out TimeData data)) { w.WriteNull(); return; }
+                // Many requests are first observed in the same simulation tick.
+                uint ticks = unchecked(frame.Value - data.m_FirstFrame);
+                label = time.GetDateTime(ticks).ToString("HH:mm", CultureInfo.InvariantCulture);
+                clockLabels.Add(frame.Value, label);
+            }
             uint elapsed = unchecked(simulation.frameIndex - frame.Value);
-            // GetDateTime expects simulation ticks since the city's first frame.
-            uint ticks = unchecked(frame.Value - data.m_FirstFrame);
             w.TypeBegin("CivicServiceTraffic.Time");
-            w.PropertyName("clock"); w.Write(time.GetDateTime(ticks).ToString("HH:mm", CultureInfo.InvariantCulture));
+            w.PropertyName("clock"); w.Write(label);
             w.PropertyName("minutes"); w.Write((int)(elapsed * 1440L / TimeSystem.kTicksPerDay));
             w.TypeEnd();
         }

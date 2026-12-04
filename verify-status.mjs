@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-let data, entity, expanded = true;
+let data, entity, locale = "ko-KR", expanded = true;
 const subscriptions = [], actions = [];
 globalThis.window = {
     React: {
@@ -11,6 +11,7 @@ globalThis.window = {
         bindValue: (group, key) => group + "." + key,
         useValue(binding) {
             subscriptions.push(binding);
+            if (binding === "app.activeLocale") return locale;
             return binding === "selectedInfo.selectedEntity" ? entity : data;
         },
         trigger: (...args) => actions.push(args)
@@ -57,6 +58,15 @@ assert.match(content(), /담당 시설 배정/);
 assert.match(content(), /배달 적체 관측 10:13 · 2분 전/);
 view().find(n => n?.type === "button" && n.children.includes("차량 따라가기")).props.onClick();
 assert.deepEqual(actions, [["CivicServiceTraffic", "follow", 7, 12]]);
+locale = "en-US";
+assert.match(content(), /Public service requests/);
+assert.match(content(), /08:10 · 2h 5m ago/);
+assert.match(content(), /4 · time unknown/);
+assert.match(content(), /36 m from building \(straight line\)/);
+assert.match(content(), /Follow vehicle/);
+const english = content();
+for (locale of ["fr-FR", "ja-JP", undefined]) assert.equal(content(), english);
+locale = "ko-KR";
 data.rows = [{ kind: "mail", shared: true, state: "route", since: first, id: 29 }];
 assert.match(content(), /우편 수거·배달 · 순회 요청/);
 assert.match(content(), /순회 요청 최초 관측 08:10/);
@@ -75,5 +85,7 @@ assert.doesNotMatch(content(), /김 시민/);
 expanded = false;
 subscriptions.length = 0;
 assert.doesNotMatch(content(), /현재 위치|확인 중/);
-assert.deepEqual(subscriptions, []);
-console.log("Passed native section registration, selection freshness, request and failure timestamps, vehicle tracking, multiple services and collapsed panel checks.");
+assert.deepEqual(subscriptions, ["app.activeLocale"]);
+locale = "en-GB";
+assert.equal(content(), "Public service requests ▾");
+console.log("Passed section registration, Korean, English, language changes, English fallback, selection freshness, timestamps, vehicle tracking, multiple services and collapsed panel checks.");

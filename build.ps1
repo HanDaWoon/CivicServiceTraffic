@@ -41,6 +41,7 @@ try {
     [IO.File]::WriteAllBytes((Join-Path $outDir 'CivicServiceTraffic.dll'), $stream.ToArray())
     Copy-Item -LiteralPath $harmony -Destination $outDir -Force
     Copy-Item -LiteralPath $license -Destination (Join-Path $outDir '0Harmony-LICENSE.txt') -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.txt') -Destination $outDir -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CivicServiceTraffic.mjs'),(Join-Path $PSScriptRoot 'CivicServiceTraffic.css') -Destination $outDir -Force
     Write-Output (Join-Path $outDir 'CivicServiceTraffic.dll')
 } finally { $stream.Dispose() }
