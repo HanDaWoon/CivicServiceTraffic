@@ -4,6 +4,12 @@
 
 Civic Service Traffic helps hearses reach buildings, prioritizes garbage and mail dispatch, and helps emergency vehicles get through road traffic in Cities: Skylines II. Install the mod and load your city to start using it.
 
+## Install and check a request
+
+Add Civic Service Traffic to your active Paradox Mods playset and load a new or existing city. The published Windows package includes Harmony. The source-build tools below are only needed when building your own copy. Use one copy of the mod in a playset. [Paradox Mods](https://mods.paradoxplaza.com/mods/170617/Windows)
+
+For example, select a building with a garbage warning and let the simulation run. **Awaiting dispatch** means a request exists. If the panel shows **Backlog warning · awaiting collection request**, the mod has seen the backlog but has yet to identify a dedicated request for it. Once a vehicle appears, use **Follow vehicle** to see where it is. For a **Shared route**, the truck can visit other buildings before this one.
+
 ## Public service requests
 
 Select a building and expand **Public service requests** at the top of its info panel. Available since version 2.2.0, this section lists hearse and ambulance requests by citizen, along with garbage collection, mail collection and delivery, fire response, police response, and patrol requests. It includes requests for extensions attached to the main building. Select a mailbox to see its collection request. The panel displays Korean when the game language is Korean and English for other languages. Changing the language updates an open panel.
@@ -25,6 +31,13 @@ Select a building and expand **Public service requests** at the top of its info 
 ## Emergency vehicles
 
 Ambulances, fire engines, and police cars responding to emergencies can pass through ordinary road vehicles and proceed past stop and yield controls. This also applies to ambulances taking critically ill patients to hospital. The game's usual driving rules still apply to pedestrians, trains, and closed level crossings.
+
+## Compatibility, saves and troubleshooting
+
+- The release targets Windows game version 1.7.0f1. It hooks the game's facility dispatch, pathfinding, and road navigation. If a problem appears only with another mod that changes the same systems, try the same save in a playset containing just Civic Service Traffic and compare the same building. A positive failure count alone does not identify the cause.
+- Civic Service Traffic tracks citizen hearse requests. Cemetery Transfers runs separate trips between cemeteries and crematoria, so those trips do not appear as citizen requests in this panel.
+- If a request stays at **Awaiting dispatch**, check that a facility serves the district and has an available vehicle and a road route to the site. If the panel itself is missing, check the active playset and the game's `Player.log` for `[CivicServiceTraffic] Loaded`.
+- To remove the mod, keep a separate save, disable it in the playset, and restart the game. For a manual installation, close the game and remove its mod folder. The mod saves its first-seen times, observed failures, and mail backlog timers with the city. Keep the original save if you want to restore that history later. Removing the mod does not undo collections or deliveries already completed.
 
 ## Build, verify and install locally
 
